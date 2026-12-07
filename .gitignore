@@ -1,0 +1,9 @@
+__pycache__/
+.vscode/
+.venv/
+external/
+_to_delete/
+preflight/
+*.pdf
+results/tables_partial.npz
+figures/p2_fig5a_extraction.png

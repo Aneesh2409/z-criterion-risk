@@ -1,0 +1,7 @@
+numpy
+scipy
+matplotlib
+# Zaar et al.'s Z-criterion package (MIT), pinned to the commit used for all results here
+Zcriterion @ git+https://github.com/chalmersplasmatheory/Zcriterion@84bc3a6
+# optional: only for src/p2_extract_fig5.py (reads Fig. 5 from your own copy of the paper's PDF)
+# pymupdf

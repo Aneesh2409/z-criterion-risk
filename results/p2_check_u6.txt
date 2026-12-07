@@ -1,0 +1,31 @@
+PHASE 2 - step 3 QA. Table 61 n_D x 101 n_Ne x 8 f_PB [0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4]; temperature solve failures: 0
+
+[1] Emulator vs direct package calls (60 random points near the boundary, all 7 inputs random)
+    Z: median |dZ| = 0.009, fraction |dZ| < 1: 0.93, max |dZ| = 10.8, sign agreement 60/60 (100%)
+    tau_CQ: median relative error 0.1%, 90th percentile 4.7%
+    (pilot table gave ~98% sign agreement; f_PB is interpolated between 0.1-wide levels, so expect a bit lower)
+
+[2] DESCRIPTIVE: nominal Z = 0 line (log10 n_Ne) vs f_PB; segments from the f_PB = 1.0 map
+          n_D  segment  fPB=0.7   fPB=0.85  fPB=1.0   fPB=1.2   fPB=1.4    shift 0.7->1.4
+     1.00e+20  cliff      17.39     17.57     17.69     17.89     17.99    +0.60
+     1.26e+20  cliff      17.34     17.52     17.64     17.79     17.94    +0.60
+     1.58e+20  cliff      17.29     17.47     17.59     17.74     17.89    +0.60
+     2.00e+20  cliff      17.19     17.42     17.49     17.69     17.79    +0.60
+     2.51e+20  cliff      17.14     17.33     17.44     17.59     17.74    +0.60
+     3.16e+20  cliff      17.04     17.28     17.34     17.54     17.64    +0.60
+     3.98e+20  cliff      16.94     17.18     17.29     17.44     17.59    +0.65
+     5.01e+20  cliff      16.90     17.09     17.20     17.35     17.50    +0.60
+     6.31e+20  smooth     16.80     17.00     17.12     17.28     17.42    +0.62
+     7.94e+20  smooth     16.79     16.97     17.11     17.28     17.41    +0.63
+     1.00e+21  smooth     16.80     16.98     17.13     17.29     17.43    +0.63
+     1.26e+21  smooth     16.81     17.00     17.15     17.32     17.45    +0.64
+     1.58e+21  smooth     16.83     17.03     17.18     17.35     17.49    +0.66
+     2.00e+21  smooth     16.87     17.07     17.23     17.40     17.54    +0.68
+     2.51e+21  smooth     16.92     17.13     17.30     17.48     17.63    +0.71
+     3.16e+21  smooth     16.97     17.22     17.40     17.59     17.74    +0.77
+     3.98e+21  smooth     17.00     17.30     17.50     17.71     17.86    +0.86
+     5.01e+21  smooth     16.00*    17.33     17.58     17.81     17.98    +1.98
+     6.31e+21  smooth     16.00*    16.00*    17.62     17.90     18.10    +2.10
+    (* = line leaves the map; every other column shown)
+    cliff  : shift 0.7 -> 1.4 median +0.60 dec, range +0.60 to +0.65 dec
+    smooth : shift 0.7 -> 1.4 median +0.66 dec, range +0.62 to +0.95 dec

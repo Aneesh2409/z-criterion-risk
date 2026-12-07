@@ -1,0 +1,97 @@
+Table: 61 x 101 points, spacing 0.050 dec; evaluation grid 41 n_D x 81 n_Ne; 4000 MC samples per map; seed 20261029
+U5 assimilation prior: sigma(ln) = 0.2   <-- SENSITIVITY RUN, not the nominal prior
+
+[1] Emulator check against direct Zcriterion calls (random inputs near the nominal boundary)
+    40 points: median |dZ| = 0.005, fraction |dZ| < 1: 0.93, max |dZ| = 19.6, sign agreement 39/40 (98%)
+    Z jumps by ~30 across the thermal-collapse cliff, so the max error is set by how sharply
+    the table resolves that cliff; sign agreement is the number that matters for P(Z > 0).
+
+[2] C0 (all priors at nominal): 0 grid cells differ from the deterministic Z > 0 step -> PASS
+
+[3-5] Risk maps, margins and controls
+    margin = log10(n_Ne on nominal Z=0) - log10(n_Ne on P=5%);  >0 means the 95%-safe neon level is
+    BELOW the nominal line (nominal optimistic); factor 2 = 0.301 dec
+    scenario               frac cols |margin|>=2x  median margin  max |margin|  wall shift (dec n_D)
+    all priors                               0.49          +0.28          1.62                 -0.15
+    C1: U2 fixed                             0.08          +0.16          1.62                 -0.15
+    C2: U3-U5 fixed                          0.43          +0.16          1.09                 +0.00
+    LOO: U1 fixed                            0.49          +0.29          1.62                 -0.15
+    LOO: U3 fixed                            0.49          +0.28          1.62                 -0.15
+    LOO: U4 fixed                            0.49          +0.28          1.62                 -0.15
+    LOO: U5 fixed                            0.43          +0.16          1.14                 +0.00
+
+    Margin along the boundary (all priors / U2 fixed), selected n_D columns:
+      n_D=1.0e+20: nominal n_Ne=4.9e+17  P=5% at 3.4e+17  [factor 1.43]   U2 fixed: 3.5e+17 [factor 1.40]
+      n_D=1.6e+20: nominal n_Ne=3.9e+17  P=5% at 2.5e+17  [factor 1.54]   U2 fixed: 2.6e+17 [factor 1.51]
+      n_D=2.5e+20: nominal n_Ne=2.8e+17  P=5% at 1.8e+17  [factor 1.54]   U2 fixed: 1.8e+17 [factor 1.50]
+      n_D=4.0e+20: nominal n_Ne=2.0e+17  P=5% at 1.2e+17  [factor 1.59]   U2 fixed: 1.3e+17 [factor 1.47]
+      n_D=6.3e+20: nominal n_Ne=1.3e+17  P=5% at 8.2e+16  [factor 1.61]   U2 fixed: 1.0e+17 [factor 1.27]
+      n_D=1.0e+21: nominal n_Ne=1.3e+17  P=5% at 5.8e+16  [factor 2.32]   U2 fixed: 1.0e+17 [factor 1.34]
+      n_D=1.6e+21: nominal n_Ne=1.5e+17  P=5% at 4.7e+16  [factor 3.23]   U2 fixed: 1.1e+17 [factor 1.36]
+      n_D=2.5e+21: nominal n_Ne=2.0e+17  P=5% at 4.5e+16  [factor 4.48]   U2 fixed: 1.4e+17 [factor 1.46]
+      n_D=4.0e+21: nominal n_Ne=3.2e+17  P=5% at 4.1e+16  [factor 7.68]   U2 fixed: 2.0e+17 [factor 1.62]
+      n_D=6.3e+21: nominal n_Ne=4.2e+17  P=5% at 1.0e+16(edge)  [factor 41.90]   U2 fixed: 1.0e+16(edge) [factor 41.90]
+
+[6] Grouped Sobol indices of Z (Z clipped to (-40.0, 60.0)) at 5 points on the nominal boundary, N = 16384
+    n_D=1.0e+20, n_Ne=4.9e+17  (Var Z = 325.0)
+       U1 flux reduction    S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U2 current peaking   S1 =  0.01   ST =  0.03  [0.03, 0.03]
+       U3 wall radius       S1 =  0.01   ST =  0.01  [0.01, 0.01]
+       U4 tritium density   S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U5 assimilation      S1 =  0.96   ST =  0.98  [0.96, 1.00]
+    n_D=3.2e+20, n_Ne=2.2e+17  (Var Z = 251.9)
+       U1 flux reduction    S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U2 current peaking   S1 =  0.01   ST =  0.03  [0.03, 0.03]
+       U3 wall radius       S1 =  0.01   ST =  0.01  [0.01, 0.01]
+       U4 tritium density   S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U5 assimilation      S1 =  0.96   ST =  0.97  [0.95, 0.99]
+    n_D=1.0e+21, n_Ne=1.3e+17  (Var Z = 36.4)
+       U1 flux reduction    S1 =  0.01   ST =  0.01  [0.01, 0.01]
+       U2 current peaking   S1 =  0.39   ST =  0.41  [0.40, 0.42]
+       U3 wall radius       S1 =  0.11   ST =  0.11  [0.11, 0.12]
+       U4 tritium density   S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U5 assimilation      S1 =  0.45   ST =  0.47  [0.43, 0.50]
+    n_D=2.5e+21, n_Ne=2.0e+17  (Var Z = 23.6)
+       U1 flux reduction    S1 =  0.02   ST =  0.02  [0.02, 0.02]
+       U2 current peaking   S1 =  0.72   ST =  0.71  [0.70, 0.73]
+       U3 wall radius       S1 =  0.17   ST =  0.18  [0.18, 0.19]
+       U4 tritium density   S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U5 assimilation      S1 =  0.09   ST =  0.10  [0.09, 0.10]
+    n_D=5.0e+21, n_Ne=3.8e+17  (Var Z = 101.0)
+       U1 flux reduction    S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U2 current peaking   S1 =  0.19   ST =  0.19  [0.19, 0.20]
+       U3 wall radius       S1 =  0.05   ST =  0.05  [0.05, 0.06]
+       U4 tritium density   S1 =  0.00   ST =  0.00  [0.00, 0.00]
+       U5 assimilation      S1 =  0.77   ST =  0.76  [0.73, 0.79]
+
+[7] Convexity check at the design points (nominal Z = 0 there by construction)
+          n_D      n_Ne     E[Z]  median Z   P(Z>0)
+      1.0e+20   4.9e+17    -4.30     -6.00     0.46
+      3.2e+20   2.2e+17    -6.37     -7.97     0.44
+      1.0e+21   1.3e+17    +4.87     +5.04     0.84
+      2.5e+21   2.0e+17    +5.66     +5.44     0.87
+      5.0e+21   3.8e+17    +8.99     +6.89     0.91
+    (P(Z>0) is the chance of significant RE generation for a design placed exactly on the nominal line)
+
+[8] Summary
+    fraction of the boundary with margin >= 2x: all priors 0.49, with U2 fixed 0.08
+    >= 2 inputs with ST >= 0.2 at some point: True; largest index along the boundary: U5, U5, U5, U2, U5
+
+[9] EXPLORATORY
+    (i) Sobol indices of the breach indicator 1[Z > 0] (risk itself, rather than Z):
+       n_D=1.0e+20, n_Ne=4.9e+17: ST = U1 0.01, U2 0.04, U3 0.03, U4 0.00, U5 1.00
+       n_D=3.2e+20, n_Ne=2.2e+17: ST = U1 0.01, U2 0.05, U3 0.04, U4 0.00, U5 1.02
+       n_D=1.0e+21, n_Ne=1.3e+17: ST = U1 0.15, U2 0.69, U3 0.37, U4 0.00, U5 0.54
+       n_D=2.5e+21, n_Ne=2.0e+17: ST = U1 0.19, U2 0.86, U3 0.48, U4 0.00, U5 0.38
+       n_D=5.0e+21, n_Ne=3.8e+17: ST = U1 0.20, U2 0.84, U3 0.52, U4 0.00, U5 0.39
+    (ii) Two failure modes: P(T_e > 50 eV) = plasma not collapsed (Zaar et al.: few REs above ~50 eV,
+         but thermal and EM loads are not modelled); 'doubly safe' = Z <= 0 AND T_e <= 50 eV.
+         max P(doubly safe) = 0.99 at n_D=4.0e+21, n_Ne=2.5e+16; area with P(doubly safe) >= 0.95: 1.2% of the map
+         n_D=1.0e+20: max over n_Ne of P(doubly safe) = 0.00
+         n_D=3.2e+20: max over n_Ne of P(doubly safe) = 0.00
+         n_D=1.0e+21: max over n_Ne of P(doubly safe) = 0.25
+         n_D=2.5e+21: max over n_Ne of P(doubly safe) = 0.93
+         n_D=5.0e+21: max over n_Ne of P(doubly safe) = 0.89
+
+Saved figures\sig020/risk_map.png, risk_controls.png, sobol.png, risk_two_sided.png; results/risk_maps_sig020.npz, risk_exploratory_sig020.npz
+Total time 2.0 min

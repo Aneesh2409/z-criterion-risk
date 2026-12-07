@@ -1,0 +1,61 @@
+PHASE 2 - P2.5 joint feasibility and value of information
+Success = Z <= 0 AND 50 ms <= tau_CQ <= 150 ms; design region n_D 1e21-1e22 (21 x 81 = 1701 designs); 12000 draws per sigma; U6 prior 0.7-1.4
+
+[0] Nominal inputs (no uncertainty): 1.1% of the design region satisfies both (Z <= 0: 27%, tau in window: 34%)
+    feasible designs span n_D 5.0e+21-6.3e+21, n_Ne 1.4e+17-4.0e+17
+
+[1] Best design in the region, by assimilation accuracy sigma
+    sigma = 0.2: max P_joint = 0.108 (+/- 0.003) at n_D 6.31e+21, n_Ne 3.98e+17
+        there: P(Z <= 0) = 0.161, P(tau too short) = 0.399, P(tau too long) = 0.165
+        failures at the best design: runaway beam (Z > 0) 0.840, quench too fast 0.000, quench too slow 0.052
+        for comparison, best possible on ONE constraint alone: max P(Z <= 0) = 1.000, max P(tau in window) = 1.000
+    sigma = 0.35: max P_joint = 0.068 (+/- 0.002) at n_D 6.31e+21, n_Ne 3.55e+17
+        there: P(Z <= 0) = 0.146, P(tau too short) = 0.426, P(tau too long) = 0.243
+        failures at the best design: runaway beam (Z > 0) 0.854, quench too fast 0.000, quench too slow 0.078
+        for comparison, best possible on ONE constraint alone: max P(Z <= 0) = 1.000, max P(tau in window) = 0.998
+    sigma = 0.5: max P_joint = 0.042 (+/- 0.002) at n_D 6.31e+21, n_Ne 4.47e+17
+        there: P(Z <= 0) = 0.091, P(tau too short) = 0.455, P(tau too long) = 0.214
+        failures at the best design: runaway beam (Z > 0) 0.909, quench too fast 0.000, quench too slow 0.050
+        for comparison, best possible on ONE constraint alone: max P(Z <= 0) = 0.999, max P(tau in window) = 0.985
+
+[2] Best design at sigma = 0.35
+    max P_joint in the realistic region = 0.068 -> no design reaches 95%
+
+[3] Value of information: gain in the best design's P_joint from knowing a group before choosing
+    (raw estimate minus a null control with uninformative bins; null bias: sigma 0.2: +0.001, sigma 0.35: +0.004, sigma 0.5: +0.004)
+    group                             sigma=0.2    sigma=0.35   sigma=0.5  
+    U1 flux reduction                     -0.000      +0.000      +0.001
+    U2 current peaking                    +0.011      +0.005      +0.004
+    U3 wall radius                        +0.001      +0.002      -0.000
+    U4 tritium density                    -0.000      +0.001      +0.000
+    U5 assimilation                       +0.033      +0.054      +0.052
+    U6 power-balance j                    +0.025      +0.011      +0.005
+    (extra) U2+U6 current profile         +0.035      +0.015      +0.006
+    sigma = 0.2: most valuable single group = U5 assimilation
+    sigma = 0.35: most valuable single group = U5 assimilation
+    sigma = 0.5: most valuable single group = U5 assimilation
+
+[4] How accurate must assimilation be? Best design's P_joint vs sigma
+    sigma = 0.1   (factor 1.22 at 2 sigma): max P_joint = 0.124
+    sigma = 0.15  (factor 1.35 at 2 sigma): max P_joint = 0.114
+    sigma = 0.2   (factor 1.49 at 2 sigma): max P_joint = 0.101
+    sigma = 0.25  (factor 1.65 at 2 sigma): max P_joint = 0.093
+    sigma = 0.3   (factor 1.82 at 2 sigma): max P_joint = 0.074
+    sigma = 0.35  (factor 2.01 at 2 sigma): max P_joint = 0.063
+    sigma = 0.4   (factor 2.23 at 2 sigma): max P_joint = 0.056
+    sigma = 0.5   (factor 2.72 at 2 sigma): max P_joint = 0.045
+    sigma*: no tested sigma reaches 95% -> even sigma = 0.1 is not enough in this model
+
+[5] The Pusztai et al. 2023 optimum (n_D ~ 1e22, n_Ne ~ 3e18) under this criterion, sigma = 0.35
+    P(Z <= 0) = 0.001, P(tau too short) = 0.850, P(tau too long) = 0.000, P_joint = 0.001
+    at nominal inputs: Z = +39.4, tau_CQ = 9 ms, T_e = 1.2 eV
+
+[6] DESCRIPTIVE: best design if the upper quench-time limit were relaxed (sigma = 0.35, lower limit 50 ms)
+    tau_CQ <=    150 ms: max P_joint = 0.059 at n_D 6.31e+21, n_Ne 3.55e+17
+    tau_CQ <=    300 ms: max P_joint = 0.355 at n_D 5.62e+21, n_Ne 1.00e+17
+    tau_CQ <=    500 ms: max P_joint = 0.565 at n_D 3.98e+21, n_Ne 6.31e+16
+    tau_CQ <=   1000 ms: max P_joint = 0.711 at n_D 3.98e+21, n_Ne 3.55e+16
+    tau_CQ <=   3000 ms: max P_joint = 0.858 at n_D 3.55e+21, n_Ne 1.00e+16
+    tau_CQ <=  10000 ms: max P_joint = 0.984 at n_D 2.24e+21, n_Ne 1.00e+16
+
+Saved results/p2_joint.txt, .npz and figures/p2_joint.png (4.8 min)
